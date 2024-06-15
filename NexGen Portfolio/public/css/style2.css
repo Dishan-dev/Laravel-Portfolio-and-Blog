@@ -1,0 +1,150 @@
+.slider {
+    position: relative;
+    max-width: 100%;
+    margin: auto;
+    overflow: hidden;
+    height: 80vh;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    position: absolute;
+    top: 12.5rem;
+    left: 5rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 14px;
+    border-radius: 5px;
+    width: calc(100% - 450px);
+    height: 40vh;
+    box-sizing: border-box;
+}
+
+.caption h2 {
+    padding: 1rem 0;
+}
+
+.caption p {
+    padding: 10px 0;
+}
+
+.caption span a {
+    color: aqua;
+    border: 1px solid aqua;
+    padding: 10px 16px;
+    border-radius: 20px;
+    float: inline-end;
+}
+
+.caption span a:hover {
+    color: rgb(0, 0, 0);
+    border: 1px solid aqua;
+    padding: 10px 16px;
+    border-radius: 20px;
+    background-color: aqua;
+    transition: all ease-in 0.1s;
+}
+
+.navigation {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.navigation button {
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.navigation button:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .caption {
+        top: 6rem;
+        left: 2rem;
+        width: calc(100% - 100px);
+        height: auto;
+        padding: 12px;
+    }
+
+    .caption h2 {
+        font-size: 1.5rem;
+    }
+
+    .caption p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .caption {
+        top: 8rem;
+        left: 1rem;
+        width: calc(100% - 50px);
+        padding: 10px;
+    }
+
+    .caption h2 {
+        font-size: 1.25rem;
+    }
+
+    .caption p {
+        font-size: 0.775rem;
+    }
+
+    .navigation button {
+        padding: 8px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .caption {
+        top: 5rem;
+        left: 0.5rem;
+        width: calc(100% - 20px);
+        padding: 8px;
+        font-size: 0.875rem;
+    }
+
+    .caption h2 {
+        font-size: 1rem;
+    }
+
+    .caption p {
+        font-size: 0.75rem;
+    }
+
+    .navigation button {
+        padding: 6px;
+        font-size: 14px;
+    }
+}
