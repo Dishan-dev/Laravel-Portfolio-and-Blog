@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MainBlogController;
+use App\Http\Controllers\BlogController;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,11 +14,32 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Auth::routes([
+    'register' => false, // Allow registration
+    'reset' => false, // Allow password reset
+    'verify' => false, // Allow email verification
+]);
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Auth::routes();
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::view('/admin/createPost', 'admin.createPost')->name('admin.createPost');
+    Route::view('/admin/managePost', 'admin.managePost')->name('admin.managePost');
+    Route::view('/admin/mainBlog', 'admin.mainBlog')->name('admin.mainBlog');
+    
+    Route::get('/admin/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('admin.dashboard');
+    Route::post('/admin/mainBlog/store',[App\Http\Controllers\MainBlogController::class,'store'])->name('admin.mainBlog.store');
+    Route::post('/admin/Blog/store',[App\Http\Controllers\BlogController::class,'store'])->name('admin.Blog.store');
+    Route::get('/{id}/edit', [App\Http\Controllers\BlogController::class, 'edit'])->name('edit');
+    Route::post('/{id}/update', [App\Http\Controllers\BlogController::class, 'update'])->name('update');
+    Route::get('/{id}/delete', [App\Http\Controllers\BlogController::class, 'delete'])->name('delete');
+    Route::get('/admin/managePost',[App\Http\Controllers\BlogController::class,'blog'])->name('admin.managePost');
+    Route::post('/admin/mainBlog/create',[App\Http\Controllers\MainBlogController::class,'create'])->name('admin.mainBlog.create');
+});
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('/blog',[App\Http\Controllers\MainBlogController::class,'mainblog'])->name('blog');
+Route::get('/blogs/{id}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
+Route::get('/mainblog/show', [App\Http\Controllers\MainBlogController::class, 'show'])->name('mainblog.show');
