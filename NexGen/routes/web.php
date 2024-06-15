@@ -23,6 +23,8 @@ Auth::routes([
 Route::get('/', function () {
     return view('welcome');
 });
+Route::post('/message/store',[App\Http\Controllers\MessageController::class,'store'])->name('message.store');
+Route::get('/admin/Users',[App\Http\Controllers\MessageController::class,'show'])->name('admin.Users');
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::view('/admin/createPost', 'admin.createPost')->name('admin.createPost');
