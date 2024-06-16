@@ -452,7 +452,7 @@
                                 @error('name')
                                     <p class="help-block text-danger">{{ $message }}</p>
                                 @enderror
-                            </div>
+                            </div><br>
                             <div class="control-group col-sm-6">
                                 <input type="number" class="form-control p-4" name="number" placeholder="Whatsapp No"
                                     required="required" />
