@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MainBlogController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\MessageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,6 +40,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/{id}/delete', [App\Http\Controllers\BlogController::class, 'delete'])->name('delete');
     Route::get('/admin/managePost',[App\Http\Controllers\BlogController::class,'blog'])->name('admin.managePost');
     Route::post('/admin/mainBlog/create',[App\Http\Controllers\MainBlogController::class,'create'])->name('admin.mainBlog.create');
+    Route::get('/{id}/Userview',[App\Http\Controllers\MessageController::class,'view'])->name('Userview');
+    Route::get('/{id}/Userdelete',[App\Http\Controllers\MessageController::class,'delete'])->name('Userdelete');
 });
 
 

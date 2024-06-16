@@ -19,6 +19,7 @@
                         <th>Email</th>
                         <th>Subject</th>
                         <th>Date</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tfoot>
@@ -40,6 +41,10 @@
                         <td>{{ ($message->email) }}</td>
                         <td>{{$message->subject}}</td>
                         <td>{{$message->created_at}}</td>
+                        <td>
+                        <a href="{{ route('Userview', ['id' => $message->id]) }}"  class="btn-view">view</a>
+                        <a href="{{ route('Userdelete', ['id' => $message->id]) }}"  class="btn-delete">Delete</a>
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>

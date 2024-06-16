@@ -67,7 +67,7 @@
                     <div class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5">
                         <a href="" class="btn btn-white mr-4">Download CV</a>
                         
-                        <a href="" class="btn btn-blue d-none d-sm-block">Hire me</a>
+                        <a href="#contact" class="btn btn-blue d-none d-sm-block">Hire me</a>
                     </div>
                 </div>
                 <div class="col-lg-6 px-8 pl-lg-0 pb-5 pb-lg-4 about-img">

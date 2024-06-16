@@ -33,4 +33,16 @@ class MessageController extends Controller
         $messages = Message::all();
         return view('admin.Users', compact('messages'));
     }
+
+    public function view($id)
+    {
+        $message = Message::findOrFail($id); // Fetch a single blog post by ID
+        return view('admin.Userview', compact('message'));
+    }
+
+    public function delete($id) {
+        Message::findOrFail($id)->delete();
+        return back()->with('status', 'Post deleted!');
+
+    }
 }
