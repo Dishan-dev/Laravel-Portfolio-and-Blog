@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use App\Models\Blog; // Ensure your model name matches your actual model class name
+use App\Models\blog; // Ensure your model name matches your actual model class name
 
 class BlogController extends Controller
 {
