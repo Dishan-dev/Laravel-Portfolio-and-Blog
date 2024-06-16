@@ -1,0 +1,41 @@
+/*=============== BREAKPOINTS ===============*/
+
+/* For small devices */
+@media screen and (max-width: 576px) {
+   .container {
+      margin-inline: 1rem; /* Adjusted for smaller screens */
+   }
+
+   .card__data {
+      width: 100%; /* Full width on small screens */
+      padding: 1rem;
+   }
+}
+
+/* For medium devices */
+@media screen and (min-width: 577px) and (max-width: 991px) {
+   .card__container {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 1.5rem;
+   }
+}
+
+/* For large devices */
+@media screen and (min-width: 992px) {
+   .container {
+      height: 100vh; /* Adjusted height for large screens */
+   }
+
+   .card__container {
+      grid-template-columns: repeat(3, 1fr); /* Adjusted grid columns */
+   }
+
+   .card__img {
+      width: 348px; /* Adjusted image width */
+   }
+
+   .card__data {
+      width: 316px; /* Adjusted data width */
+      padding-inline: 2.5rem;
+   }
+}
