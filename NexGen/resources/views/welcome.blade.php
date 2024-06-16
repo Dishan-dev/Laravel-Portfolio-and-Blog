@@ -447,7 +447,7 @@
                         @csrf
                         <div class="form-row">
                             <div class="control-group col-sm-6">
-                                <input type="text" class="form-control p-4" name="name" placeholder="Your Name"
+                                <input type="text" class="form-control p-4 row1" name="name" placeholder="Your Name"
                                     required="required" />
                                 @error('name')
                                     <p class="help-block text-danger">{{ $message }}</p>

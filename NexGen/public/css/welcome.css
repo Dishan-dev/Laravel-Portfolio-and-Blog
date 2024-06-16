@@ -688,4 +688,7 @@ footer{
     .input-field{
         width: 100%;
     }
+    .form-row .row1{
+        margin: 1rem;
+    }
 }
