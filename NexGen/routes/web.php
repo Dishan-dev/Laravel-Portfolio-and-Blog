@@ -16,7 +16,7 @@ use App\Http\Controllers\MessageController;
 |
 */
 Auth::routes([
-    'register' => true, // Allow registration
+    'register' => false, // Allow registration
     'reset' => false, // Allow password reset
     'verify' => false, // Allow email verification
 ]);
