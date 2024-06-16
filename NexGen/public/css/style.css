@@ -278,6 +278,9 @@ p {
   .container-fluid{
     overflow-x: hidden!important;
   }
+  .container-fluid .img-fluid{
+    padding-left: 2rem;
+  }
   .display-1 {
     font-size: 120px;
   }
@@ -308,7 +311,7 @@ p {
 
 @media (max-width: 768px) {
   .about-img {
-    margin-left: -50px;
+    margin-left: -30px;
     right: -30px;
   }
   .service-box {
