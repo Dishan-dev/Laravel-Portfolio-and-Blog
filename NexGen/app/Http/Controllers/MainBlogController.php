@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Mainblog;
 use Illuminate\Support\Facades\Validator;
-use App\Models\Blog; 
+use App\Models\blog; 
 
 class MainBlogController extends Controller
 {
