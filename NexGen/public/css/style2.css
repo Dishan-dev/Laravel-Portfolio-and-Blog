@@ -117,7 +117,7 @@
     }
 
     .caption p {
-        font-size: 0.775rem;
+        font-size: 0.755rem;
     }
 
     .navigation button {
@@ -140,7 +140,7 @@
     }
 
     .caption p {
-        font-size: 0.75rem;
+        display: none;
     }
 
     .navigation button {
