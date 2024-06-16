@@ -46,6 +46,7 @@
                 <a href="#portfolio" class="nav-item nav-link">Portfolio</a>
                 <a href="#testimonial" class="nav-item nav-link">Review</a>
                 <a href="#contact" class="nav-item nav-link">Contact</a>
+                <a href="{{ route('blog') }}" class="nav-item nav-link" id="blog">Blog</a>
             </div>
             <a href="{{ route('blog') }}" class="btn btn-menu d-none d-lg-block" style="background-color:#457efa; color: #ffffff;">Blog</a>
         </div>

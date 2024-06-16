@@ -94,6 +94,9 @@ nav{
     transition: .3s;
     z-index: 100;
 }
+nav a #blog{
+    display: none;
+}
 .nav-logo{
    position: relative;
 }
@@ -592,6 +595,10 @@ footer{
 }
 /* ----- MEDIA QUERY == 900px / RESPONSIVE ----- */
 @media only screen and (max-width: 900px) {
+
+    nav a #blog{
+        display: block;
+    }
     .nav-button{
         display: none;
     }
