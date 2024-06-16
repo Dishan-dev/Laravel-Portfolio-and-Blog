@@ -71,8 +71,8 @@
                         <a href="#contact" class="btn btn-blue d-none d-sm-block">Hire me</a>
                     </div>
                 </div>
-                <div class="col-lg-6 px-8 pl-lg-0 pb-5 pb-lg-4 about-img">
-                    <img class="img-fluid w-100 rounded-circle shadow-sm" src="{{ asset('images/header_image.png') }}" alt="">
+                <div class="col-lg-6 px-10 pl-lg-0 pb-5 pb-lg-4 about-img">
+                    <img class="img-fluid w-100" src="{{ asset('images/header_image.png') }}" alt="">
                 </div>
             </div>
         </div>

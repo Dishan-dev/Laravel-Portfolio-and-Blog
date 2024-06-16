@@ -20,7 +20,8 @@ body {
   color: #ffffff;
   text-align: left;
   background-color: #ffffff;
-  overflow-x: hidden; /* Prevent horizontal scroll */
+  overflow-x: hidden;
+  width: 100%; /* Prevent horizontal scroll */
 }
 
 a {
@@ -274,6 +275,9 @@ p {
 /* Responsive adjustments for smaller devices */
 
 @media (max-width: 576px) {
+  .container-fluid{
+    overflow-x: hidden!important;
+  }
   .display-1 {
     font-size: 120px;
   }
