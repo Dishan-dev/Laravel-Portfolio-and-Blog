@@ -20,84 +20,147 @@
     background: var(--second-color);
 }
 
-a{
+/* General styles */
+a {
     text-decoration: none;
 }
 
-li{
+li {
     list-style: none;
 }
 
-img{
+img {
     width: 100%;
 }
 
-section{
+section {
     padding: 3rem 0 2rem;
 }
 
-.container{
+.container {
     max-width: 1068px;
     margin: auto;
     width: 100%;
 }
 
-a{
+a {
     color: #fff;
 }
 
 /* Header */
-header{
+header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 200;
     background-color: var(--container-color);
-
 }
 
-header.shadow{
+header.shadow {
     background: var(--bg-color);
     box-shadow: 0 1px 4px hsl(0 4% 14% / 10%);
     transition: .5s;
 }
 
-header.shadow .logo{
+header.shadow .logo {
     color: var(--text-color);
 }
 
-.nav{
+.nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 18px 0;
-    
 }
 
-.logo{
+.logo {
     font-size: 1.5rem;
     font-weight: 600;
     color: var(--bg-color);
 }
 
-.logo span{
+.logo span {
     color: var(--second-color);
 }
 
-.login{
+.user .name {
+    color: var(--second-color);
+    padding-right: 2rem;
+}
+
+.user .hello {
+    color: #fff;
+    padding-right: 0.5rem;
+}
+
+.user span {
+    padding: 0.3rem;
+}
+
+.logout, .login, .register {
     padding: 8px 14px;
     text-transform: uppercase;
     font-weight: 500;
     border-radius: 4px;
     background: var(--second-color);
     color: var(--bg-color);
+    cursor: pointer;
 }
 
-.login:hover{
+.logout:hover, .login:hover, .register:hover {
     background: hsl(199, 98%, 56%);
     transition: .5s;
 }
+
+.btns {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+/* Menu styles for mobile view */
+.menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--bg-color);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .btns {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .logout, .login, .register {
+        width: 100%;
+        text-align: center;
+    }
+}
+
 
 .home{
     width: 100%;
@@ -428,6 +491,45 @@ footer p{
 }
 
 @media (max-width: 768px){
+    .btns {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+
+    }
+
+    .login{
+        text-transform: uppercase;
+        font-weight: 300;
+        border-radius: 4px;
+        background: var(--second-color);
+        color: var(--bg-color);
+        cursor: pointer;
+    }
+    
+    
+    .login:hover{
+        background: hsl(199, 98%, 56%);
+        transition: .5s;
+    }
+    
+    .register{
+        width: 80px;
+        padding: 6px 12px;
+        text-transform: uppercase;
+        font-weight: 400;
+        border-radius: 4px;
+        background: var(--second-color);
+        color: var(--bg-color);
+        
+        cursor: pointer;
+    }
+    
+    
+    .register:hover{
+        background: hsl(199, 98%, 56%);
+        transition: .5s;
+    }
     .nav{
         padding: 10px 0;
     }
@@ -503,6 +605,59 @@ footer p{
 
     .header-img{
         height: 340px;
+    }
+
+    .btns {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
+    .login{
+        
+        text-transform: uppercase;
+        font-weight: 300;
+        border-radius: 4px;
+        background: var(--second-color);
+        color: var(--bg-color);
+        font-size: 13px;
+        cursor: pointer;
+    }
+    
+    
+    .login:hover{
+        background: hsl(199, 98%, 56%);
+        transition: .5s;
+    }
+    
+    .register{
+        padding: 6px 12px;
+        text-transform: uppercase;
+        font-weight: 400;
+        border-radius: 4px;
+        background: var(--second-color);
+        color: var(--bg-color);
+        font-size: 14px;
+        cursor: pointer;
+    }
+    
+    
+    .register:hover{
+        background: hsl(199, 98%, 56%);
+        transition: .5s;
+    }
+    .logout{
+        padding: 6px 12px;
+        text-transform: uppercase;
+        font-weight: 400;
+        border-radius: 4px;
+        background: var(--second-color);
+        color: var(--bg-color);
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .user .name{
+        color: var(--second-color);
+        padding-right: 1rem;
     }
 }
 

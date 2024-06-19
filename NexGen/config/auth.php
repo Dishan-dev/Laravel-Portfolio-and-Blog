@@ -38,8 +38,9 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'blogusers',
         ],
+        
     ],
 
     /*
@@ -63,6 +64,10 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
+        ],
+        'blogusers' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Bloguser::class,
         ],
 
         // 'users' => [

@@ -9,6 +9,8 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="{{ asset('css/style1.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style2.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dropdown.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <!-- Google tag (gtag.js) -->
@@ -25,7 +27,35 @@
     <header>
         <div class="nav container">
             <a href="#" class="logo">Nex<span>Gen</span></a>
-            <a href="" class="login">Sign Up</a>
+            <div class="btns">
+                @if($authUser)
+                    <div class="user">
+                        <span class="hello">Hello <span class="name">{{ $authUser->name }} </span></span>
+                        
+                        <div class="dropdown">
+                            <i class="fa-solid fa-user dropbtn"  onclick="myFunction()"></i>
+                            <div id="myDropdown" class="dropdown-content">
+                                <a href="#home">Home</a>
+                                <a href="#about">About</a>
+                                <a href="#contact">Contact</a>
+                                <a class="logout">
+                                    <form method="POST" action="{{ route('blog.logout') }}">
+                                    @csrf
+                                    <button type="submit"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+                                    </form>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <div class="login">
+                        <a href="{{ route('blog.register') }}" class="">Sign Up</a>
+                    </div>
+                    <div class="register">
+                        <a href="{{ route('blog.login') }}" class="">Login</a>
+                    </div>
+                @endif
+            </div>
         </div>
     </header>
 
@@ -35,10 +65,10 @@
             <div class="slide">
                 <img src="{{ asset('uploadimages/' . $blog->image) }}" alt="Slide 1">
                 <div class="caption">
-                        <h2>{{ $blog->title }}</h2><hr>
-                        <p>{{ Str::limit($blog->content, 500) }}</p>
-                        <p>By {{ $blog->author }}</p>
-                        <span><a href="{{ route('blog.show', ['id' => $blog->id]) }}">Read more..</a></span>
+                    <h2>{{ $blog->title }}</h2><hr>
+                    <p>{{ Str::limit($blog->content, 500) }}</p>
+                    <p>By {{ $blog->author }}</p>
+                    <span><a href="{{ route('blog.show', ['id' => $blog->id]) }}">Read more..</a></span>
                 </div>
             </div>
         @endforeach
@@ -53,7 +83,7 @@
         <div class="contentBx">
             <h2 class="titleText">{{ $latestBlog->title }}</h2>
             <p class="title-text">
-            {{substr($latestBlog->content, 0, 400)}}....
+            {{ substr($latestBlog->content, 0, 400) }}....
             </p>
             <a href="{{ route('mainblog.show') }}" class="btn2">Read more</a>
         </div>
@@ -70,117 +100,19 @@
     </div>
     
     <div class="post container">
-        <!-- Post 1 -->
-
         @foreach($blogs as $blog)
-        <div class="post-box tech">
-            <img src="{{asset('uploadimages/'.$blog->image) }}" alt="" class="post-img">
-            <h2 class="category">Tech</h2>
+        <div class="post-box {{ strtolower($blog->category) }}">
+            <img src="{{ asset('uploadimages/'.$blog->image) }}" alt="" class="post-img">
+            <h2 class="category">{{ ucfirst($blog->category) }}</h2>
             <a href="{{ route('blog.show', ['id' => $blog->id]) }}" class="post-title">{{ $blog->title }}</a>
             <span class="post-date">{{ $blog->created_at }}</span>
-            <p class="post-description">{{ $blog->content }}</p>
+            <p class="post-description">{{ Str::limit($blog->content, 150) }}</p>
             <div class="profile">
                 <img src="{{ asset('images/profile.jpg') }}" alt="" class="profile-img">
                 <span class="profile-name">{{ $blog->author }}</span>
             </div>
         </div>
         @endforeach
-        <!-- Post 2 -->
-        <!-- <div class="post-box food">
-            <img src="images/img2.jpg" alt="" class="post-img">
-            <h2 class="category">Tech</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 3 -->
-        <!-- <div class="post-box food">
-            <img src="images/img3.jpg" alt="" class="post-img">
-            <h2 class="category">Food</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 4 -->
-        <!-- <div class="post-box news">
-            <img src="images/img4.jpg" alt="" class="post-img">
-            <h2 class="category">Tech</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 5 -->
-        <!-- <div class="post-box tech">
-            <img src="images/img5.jpg" alt="" class="post-img">
-            <h2 class="category">Tech</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 6 -->
-        <!-- <div class="post-box news">
-            <img src="images/img4.jpg" alt="" class="post-img">
-            <h2 class="category">News</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 7 -->
-        <!-- <div class="post-box tech">
-            <img src="images/img7.jpg" alt="" class="post-img">
-            <h2 class="category">Tech</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 1 -->
-        <!-- <div class="post-box news">
-            <img src="images/img8.jpg" alt="" class="post-img">
-            <h2 class="category">News</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
-        <!-- Post 9 -->
-        <!-- <div class="post-box food">
-            <img src="images/img10.jpg" alt="" class="post-img">
-            <h2 class="category">Food</h2>
-            <a href="#" class="post-title">How to create the best UI with Figma</a>
-            <span class="post-date">12 Feb 2022</span>
-            <p class="post-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Consectetur, similique, rerum excepturi harum, vitae facilis corrupti vel modi debitis est perferendis aut quasi ea unde repudiandae iste architecto. Corporis, voluptates.</p>
-            <div class="profile">
-                <img src="images/testi1.jpg" alt="" class="profile-img">
-                <span class="profile-name">MKHB</span>
-            </div>
-        </div> -->
     </div>
 
     <footer>
@@ -189,10 +121,10 @@
                 <h2>About me</h2>
                 <p>Hello! I'm Bashitha, a passionate tech enthusiast and blogger. I love exploring the latest trends in technology and sharing my insights with the world. Join me on this journey as we delve into the fascinating world of tech together.</p>
                 <ul class="sci">
-                    <li><a href="#"><i class="bx bxl-facebook"></i></a></li>
-                    <li><a href="#"><i class="bx bxl-instagram"></i></a></li>
-                    <li><a href="#"><i class="bx bxl-twitter"></i></a></li>
-                    <li><a href="#"><i class="bx bxl-linkedin"></i></a></li>
+                    <li><a href="https://www.facebook.com/profile.php?id=100091378673362&mibextid=kFxxJD"><i class="bx bxl-facebook"></i></a></li>
+                    <li><a href="https://www.instagram.com/.bashitha.?igsh=N2M0ODExNHdvdnNr&utm_source=qr"><i class="bx bxl-instagram"></i></a></li>
+                    <li><a href="https://github.com/dshnz29"><i class="bx bxl-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/dishan-bashitha-60a138295?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"><i class="bx bxl-linkedin"></i></a></li>
                 </ul>
             </div>
             <div class="sec contactBx">
@@ -203,7 +135,7 @@
                         <span>Kurunegala, <br> Sri Lanka</span>
                     </li>
                     <li>
-                        <span><i class='bx bx-envelope' ></i></span>
+                        <span><i class='bx bx-envelope'></i></span>
                         <p><a href="mailto:dshnz029@gmail.com">dshnz029@gmail.com</a></p>
                     </li>
                 </ul>
@@ -214,5 +146,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="main.js"></script>
     <script defer src="{{ asset('js/script.js') }}"></script>
+    <script defer src="{{ asset('js/dropdown.js') }}"></script>
 </body>
 </html>

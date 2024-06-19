@@ -27,3 +27,4 @@ setInterval(nextSlide, 5000);
 
 // Initialize the first slide
 showSlide(slideIndex);
+

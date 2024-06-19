@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MainBlogController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,6 +25,12 @@ Auth::routes([
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('blog.register');
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('blog.login');
+
+
+Route::post('/login', [App\Http\Controllers\AuthController::class, 'login']);
+Route::post('/register', [App\Http\Controllers\AuthController::class, 'register']);
 Route::post('/message/store',[App\Http\Controllers\MessageController::class,'store'])->name('message.store');
 Route::get('/admin/Users',[App\Http\Controllers\MessageController::class,'show'])->name('admin.Users');
 
@@ -48,3 +55,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 Route::get('/blog',[App\Http\Controllers\MainBlogController::class,'mainblog'])->name('blog');
 Route::get('/blogs/{id}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 Route::get('/mainblog/show', [App\Http\Controllers\MainBlogController::class, 'show'])->name('mainblog.show');
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('blog.logout');
+    
+    // Add more routes that require authentication here
+});
