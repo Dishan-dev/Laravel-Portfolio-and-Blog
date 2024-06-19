@@ -89,6 +89,11 @@
         .back-link:hover {
             background-color: #555;
         }
+        @media (max-width: 768px) {
+            img{
+                margin-top: 3.5rem;
+            }
+        }
     </style>
 </head>
 
