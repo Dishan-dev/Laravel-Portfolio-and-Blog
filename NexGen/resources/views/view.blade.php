@@ -27,6 +27,8 @@
             background: white;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 30px;
+            z-index: 1;
+            top:-8rem;
         }
 
         h1 {
@@ -42,6 +44,7 @@
             height: 50vh;
             width: 100%;
             margin-top:4.5rem;
+            z-index: -1;
         }
 
         .author-website {
