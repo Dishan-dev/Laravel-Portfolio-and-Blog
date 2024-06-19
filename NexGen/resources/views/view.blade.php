@@ -130,9 +130,7 @@
         }
 
         @media (max-width: 568px) {
-            img{
-                margin-top: 3rem;
-            }
+
             .container1{
                 margin: 4rem 2rem;
             }
@@ -148,7 +146,7 @@
                 max-width: 100%;
                 height: 50vh;
                 width: 100%;
-                margin-top:4.5rem;
+                margin-top:3.5rem;
                 z-index: -1;
             }
 
