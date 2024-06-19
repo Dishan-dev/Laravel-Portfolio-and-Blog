@@ -26,6 +26,7 @@
             padding: 20px;
             background: white;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 30px;
         }
 
         h1 {
@@ -39,7 +40,6 @@
             display: block;
             max-width: 100%;
             height: 50vh;
-            border-radius: 10px;
             width: 100%;
             margin-top:4.5rem;
         }
