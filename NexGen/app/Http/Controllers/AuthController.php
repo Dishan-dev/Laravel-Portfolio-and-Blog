@@ -31,22 +31,35 @@ class AuthController extends Controller
     }
     public function register(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|confirmed|min:6',
-        ]);
-
-        $user = new Bloguser();
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->password = Hash::make($request->password);
-        $user->save();
-
-        Auth::login($user);
-
-        return redirect()->route('blog.login')->with('status', 'Registration successful!');
+        try {
+            // Validate the incoming request data
+            $request->validate([
+                'name' => 'required|string',
+                'email' => 'required|email|unique:users,email',
+                'password' => 'required|confirmed|min:6',
+            ]);
+    
+            // Create a new user instance and save it to the database
+            $user = new Bloguser();
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->save();
+    
+            // Log the user in
+            Auth::login($user);
+    
+            // Redirect to the login page with a success message
+            return redirect()->route('blog.login')->with('status', 'Registration successful!');
+        } catch (\Exception $e) {
+            // Log the exception message
+            \Log::error('Error during registration: ' . $e->getMessage());
+    
+            // Redirect back with an error message
+            return back()->withErrors(['error' => 'An error occurred during registration. Please try again.']);
+        }
     }
+    
 
     public function logout(Request $request)
     {
