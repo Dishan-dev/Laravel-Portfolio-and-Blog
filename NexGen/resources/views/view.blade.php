@@ -132,7 +132,7 @@
         @media (max-width: 568px) {
 
             .container1{
-                margin: 4rem 2rem;
+                margin: 0rem 2rem;
             }
             h1 {
             color: #333;
