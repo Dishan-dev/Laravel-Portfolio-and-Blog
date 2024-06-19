@@ -28,7 +28,7 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 30px;
             z-index: 1;
-            top:-11rem;
+            top:-13rem;
         }
 
         h1 {
@@ -95,6 +95,72 @@
         @media (max-width: 768px) {
             img{
                 margin-top: 3.5rem;
+            }
+            .container1{
+                margin: 4rem 2rem;
+            }
+            h1 {
+            color: #333;
+            text-align: center;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            }
+
+            img {
+                display: block;
+                max-width: 100%;
+                height: 50vh;
+                width: 100%;
+                margin-top:4.5rem;
+                z-index: -1;
+            }
+
+            .author-website {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.5em;
+                color: #555;
+                margin-bottom: 20px;
+            }
+
+            .author {
+                font-weight: bold;
+            }
+
+            .website {
+                font-style: italic;
+                color: #777;
+            }
+
+            p {
+                font-size: 0.7em;
+                margin-bottom: 20px;
+            }
+
+            .published-date {
+                font-style: italic;
+                color: #777;
+                text-align: center;
+                margin-bottom: 30px;
+                font-size:0.5em;
+            }
+
+            .back-link {
+                display: block;
+                width: fit-content;
+                margin: 0 auto;
+                padding: 10px 20px;
+                background-color: #333;
+                color: white;
+                text-align: center;
+                text-decoration: none;
+                border-radius: 5px;
+                font-size: 10px;
+            }
+
+            .back-link:hover {
+                background-color: #555;
             }
         }
     </style>
