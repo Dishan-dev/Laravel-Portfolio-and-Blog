@@ -592,6 +592,15 @@ footer p{
     .post-header{
         margin-top: 9rem !important;
     }
+    footer h2{
+        font-size: 22px;
+    }
+    footer .sec span{
+        font-size: 14px;
+    }
+    footer p{
+        font-size: 16px;
+    }
 }
 
 @media (max-width: 570px){
@@ -658,6 +667,15 @@ footer p{
     .user .name{
         color: var(--second-color);
         padding-right: 1rem;
+    }
+    footer h2{
+        font-size: 20px;
+    }
+    footer .sec span{
+        font-size: 12px;
+    }
+    footer p{
+        font-size: 14px;
     }
 }
 

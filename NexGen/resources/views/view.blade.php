@@ -92,9 +92,46 @@
         .back-link:hover {
             background-color: #555;
         }
-        @media (max-width: 768px) {
+        @media (max-width: 790px){
+            h1 {
+            color: #333;
+            text-align: center;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            }
+            .container1{
+                margin: 4rem 2rem;
+            }
+            p {
+                font-size: 1em;
+                margin-bottom: 20px;
+            }
+
+            .published-date {
+                font-style: italic;
+                color: #777;
+                text-align: center;
+                margin-bottom: 30px;
+                font-size:0.8em;
+            }
+
+            .back-link {
+                display: block;
+                width: fit-content;
+                margin: 0 auto;
+                padding: 10px 20px;
+                background-color: #333;
+                color: white;
+                text-align: center;
+                text-decoration: none;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 568px) {
             img{
-                margin-top: 3.5rem;
+                margin-top: 3rem;
             }
             .container1{
                 margin: 4rem 2rem;
