@@ -214,7 +214,7 @@
 <body>
     <header>
         <div class="nav container">
-            <a href="#" class="logo">Nex<span>Gen</span></a>
+            <a href="{{ url('blog') }}" class="logo">Nex<span>Gen</span></a>
             <div class="btns">
                 @if($authUser)
                     <div class="user">
@@ -223,7 +223,7 @@
                         <div class="dropdown">
                             <i class="fa-solid fa-user dropbtn"  onclick="myFunction()"></i>
                             <div id="myDropdown" class="dropdown-content">
-                                <a href="#home">Home</a>
+                                <a href="{{ url('blog') }}">Home</a>
                                 <a href="#about">About</a>
                                 <a href="#contact">Contact</a>
                                 <a class="logout">

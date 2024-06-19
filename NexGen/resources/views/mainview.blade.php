@@ -6,7 +6,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $latestMainBlog->title }}</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="{{ asset('css/style1.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style2.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dropdown.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,12 +19,16 @@
             color: #333;
         }
 
-        .container {
-            max-width: 800px;
+        .container1 {
+            position: relative;
+            max-width: 1200px;
             margin: 50px auto;
             padding: 20px;
             background: white;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 30px;
+            z-index: 1;
+            top:-13rem;
         }
 
         h1 {
@@ -33,10 +41,10 @@
         img {
             display: block;
             max-width: 100%;
-            height: auto;
-            margin: 0 auto 20px auto;
-            border-radius: 10px;
-            width: 250px;
+            height: 50vh;
+            width: 100%;
+            margin-top:4.5rem;
+            z-index: -1;
         }
 
         .author-website {
@@ -84,19 +92,193 @@
         .back-link:hover {
             background-color: #555;
         }
+        @media (max-width: 790px){
+            h1 {
+            color: #333;
+            text-align: center;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            }
+            .container1{
+                margin: 4rem 2rem;
+            }
+            p {
+                font-size: 1em;
+                margin-bottom: 20px;
+            }
+
+            .published-date {
+                font-style: italic;
+                color: #777;
+                text-align: center;
+                margin-bottom: 30px;
+                font-size:0.8em;
+            }
+
+            .back-link {
+                display: block;
+                width: fit-content;
+                margin: 0 auto;
+                padding: 10px 20px;
+                background-color: #333;
+                color: white;
+                text-align: center;
+                text-decoration: none;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 568px) {
+
+            .container1{
+                margin: 0rem 2rem;
+            }
+            h1 {
+            color: #333;
+            text-align: center;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            }
+
+            img {
+                display: block;
+                max-width: 100%;
+                height: 50vh;
+                width: 100%;
+                margin-top:3.5rem;
+                z-index: -1;
+            }
+
+            .author-website {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.5em;
+                color: #555;
+                margin-bottom: 20px;
+            }
+
+            .author {
+                font-weight: bold;
+            }
+
+            .website {
+                font-style: italic;
+                color: #777;
+            }
+
+            p {
+                font-size: 0.7em;
+                margin-bottom: 20px;
+            }
+
+            .published-date {
+                font-style: italic;
+                color: #777;
+                text-align: center;
+                margin-bottom: 30px;
+                font-size:0.5em;
+            }
+
+            .back-link {
+                display: block;
+                width: fit-content;
+                margin: 0 auto;
+                padding: 10px 20px;
+                background-color: #333;
+                color: white;
+                text-align: center;
+                text-decoration: none;
+                border-radius: 5px;
+                font-size: 10px;
+            }
+
+            .back-link:hover {
+                background-color: #555;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
+<header>
+        <div class="nav container">
+            <a href="{{ url('blog') }}" class="logo">Nex<span>Gen</span></a>
+            <div class="btns">
+                @if($authUser)
+                    <div class="user">
+                        <span class="hello">Hello <span class="name">{{ $authUser->name }} </span></span>
+                        
+                        <div class="dropdown">
+                            <i class="fa-solid fa-user dropbtn"  onclick="myFunction()"></i>
+                            <div id="myDropdown" class="dropdown-content">
+                                <a href="{{ url('blog') }}">Home</a>
+                                <a href="#about">About</a>
+                                <a href="#contact">Contact</a>
+                                <a class="logout">
+                                    <form method="POST" action="{{ route('blog.logout') }}">
+                                    @csrf
+                                    <button type="submit"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+                                    </form>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <div class="login">
+                        <a href="{{ route('blog.register') }}" class="">Sign Up</a>
+                    </div>
+                    <div class="register">
+                        <a href="{{ route('blog.login') }}" class="">Login</a>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </header>
+    <div class="header">
+        <img src="{{ asset('mainimages/'.$latestMainBlog->image)  }}" alt="{{ $latestMainBlog->title }}">
+    </div>
+    <div class="container1">
         <h1>{{ $latestMainBlog->title }}</h1>
-        <img src="{{ asset('mainimages/'.$latestMainBlog->image) }}" alt="{{ $latestMainBlog->title }}">
         <div class="author-website">
             <span class="author">By: {{ $latestMainBlog->author }}</span>
             <span class="website">NexGen Blog</span>
         </div>
         <p>{{ $latestMainBlog->content }}</p>
-        <p class="published-date">Published on: {{ $latestMainBlog->created_at->format('M d, Y') }}</p>
+        <p class="published-date">Published on: {{ $latestMainBlog->created_at}}</p>
         <a href="{{ route('blog') }}" class="back-link">Back to all blogs</a>
     </div>
+    <footer>
+        <div class="footer-container">
+            <div class="sec aboutus">
+                <h2>About me</h2>
+                <p>Hello! I'm Bashitha, a passionate tech enthusiast and blogger. I love exploring the latest trends in technology and sharing my insights with the world. Join me on this journey as we delve into the fascinating world of tech together.</p>
+                <ul class="sci">
+                    <li><a href="https://www.facebook.com/profile.php?id=100091378673362&mibextid=kFxxJD"><i class="bx bxl-facebook"></i></a></li>
+                    <li><a href="https://www.instagram.com/.bashitha.?igsh=N2M0ODExNHdvdnNr&utm_source=qr"><i class="bx bxl-instagram"></i></a></li>
+                    <li><a href="https://github.com/dshnz29"><i class="bx bxl-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/dishan-bashitha-60a138295?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"><i class="bx bxl-linkedin"></i></a></li>
+                </ul>
+            </div>
+            <div class="sec contactBx">
+                <h2>Contact Info</h2>
+                <ul class="info">
+                    <li>
+                        <span><i class='bx bxs-map'></i></span>
+                        <span>Kurunegala, <br> Sri Lanka</span>
+                    </li>
+                    <li>
+                        <span><i class='bx bx-envelope'></i></span>
+                        <p><a href="mailto:dshnz029@gmail.com">dshnz029@gmail.com</a></p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="main.js"></script>
+    <script defer src="{{ asset('js/script.js') }}"></script>
+    <script defer src="{{ asset('js/dropdown.js') }}"></script>
 </body>
 </html>
