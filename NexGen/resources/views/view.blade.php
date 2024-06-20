@@ -226,8 +226,7 @@
                             <i class="fa-solid fa-user dropbtn"  onclick="myFunction()"></i>
                             <div id="myDropdown" class="dropdown-content">
                                 <a href="{{ url('blog') }}">Home</a>
-                                <a href="#about">About</a>
-                                <a href="#contact">Contact</a>
+                                <a href="{{ url('about') }}">About</a>
                                 <a class="logout">
                                     <form method="POST" action="{{ route('blog.logout') }}">
                                     @csrf

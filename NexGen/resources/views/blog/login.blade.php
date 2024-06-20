@@ -47,7 +47,7 @@
                     </div>
                 </form>
                 <div class="form-link">
-                    <span>Don't have an account? <a href="{{ url('register') }}" class="link signup-link">Signup</a></span>
+                    <span>Don't have an account? <a href="{{ url('blog/register') }}" class="link signup-link">Signup</a></span>
                 </div>
             </div>
         </div>
