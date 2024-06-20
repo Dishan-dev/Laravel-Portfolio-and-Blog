@@ -5,6 +5,7 @@ use App\Http\Controllers\MainBlogController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\LoginController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,24 +18,32 @@ use App\Http\Controllers\AuthController;
 |
 */
 Auth::routes([
-    'register' => false, // Allow registration
-    'reset' => false, // Allow password reset
-    'verify' => false, // Allow email verification
+    'register' => true, // Allow registration
+    'reset' => true, // Allow password reset
+    'verify' => true, // Allow email verification
 ]);
 
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('blog.register');
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('blog.login');
+Route::get('/about', function () {
+    return view('about');
+});
+Route::get('/privacy', function () {
+    return view('privacy');
+});
 
+Route::middleware(['guest:blog'])->group(function () {
+    Route::get('/blog/register', [AuthController::class, 'showRegisterForm'])->name('blog.register');
+    Route::get('/blog/login', [AuthController::class, 'showLoginForm'])->name('blog.login');
+    Route::post('/blog/login', [AuthController::class, 'login']);
+    Route::post('/blog/register', [AuthController::class, 'register'])->name('register');
+});
 
-Route::post('/login', [App\Http\Controllers\AuthController::class, 'login']);
-Route::post('/register', [App\Http\Controllers\AuthController::class, 'register']);
 Route::post('/message/store',[App\Http\Controllers\MessageController::class,'store'])->name('message.store');
 Route::get('/admin/Users',[App\Http\Controllers\MessageController::class,'show'])->name('admin.Users');
 
-Route::middleware(['auth:user', 'admin'])->group(function () {
+Route::middleware(['auth:web', 'admin'])->group(function () {
     Route::view('/admin/createPost', 'admin.createPost')->name('admin.createPost');
     Route::view('/admin/managePost', 'admin.managePost')->name('admin.managePost');
     Route::view('/admin/mainBlog', 'admin.mainBlog')->name('admin.mainBlog');
@@ -49,6 +58,7 @@ Route::middleware(['auth:user', 'admin'])->group(function () {
     Route::post('/admin/mainBlog/create',[App\Http\Controllers\MainBlogController::class,'create'])->name('admin.mainBlog.create');
     Route::get('/{id}/Userview',[App\Http\Controllers\MessageController::class,'view'])->name('Userview');
     Route::get('/{id}/Userdelete',[App\Http\Controllers\MessageController::class,'delete'])->name('Userdelete');
+    Route::post('/admin/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('admin.logout');
 });
 
 
@@ -56,7 +66,7 @@ Route::get('/blog',[App\Http\Controllers\MainBlogController::class,'mainblog'])-
 Route::get('/blogs/{id}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 Route::get('/mainblog/show', [App\Http\Controllers\MainBlogController::class, 'show'])->name('mainblog.show');
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth:blog'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('blog.logout');
     
     // Add more routes that require authentication here

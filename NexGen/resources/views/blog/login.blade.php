@@ -16,20 +16,20 @@
             <div class="form-content">
                 <header>Login</header>
                 @if (session('email'))
-                    <div class="alert alert-success">
-                        {{ session('email') }}
-                    </div>
-                @endif
+            <div class="alert alert-success">
+                {{ session('email') }}
+            </div>
+        @endif
 
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
                 <form method="POST" action="{{ route('blog.login') }}">
                     @csrf
                     <div class="field input-field">

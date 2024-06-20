@@ -14,10 +14,10 @@ class AuthMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next)
     {
-        // Share the authenticated user if available, otherwise null
-        view()->share('authUser', Auth::check() ? Auth::user() : null);
+        // Share the authenticated blog user if available, otherwise null
+        view()->share('authUser', Auth::guard('blog')->check() ? Auth::guard('blog')->user() : null);
         return $next($request);
     }
 }

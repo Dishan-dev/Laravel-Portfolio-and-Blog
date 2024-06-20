@@ -38,11 +38,11 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'blogusers',
-        ],
-        'user' => [
-            'driver' => 'session',
             'provider' => 'users',
+        ],
+        'blog' => [
+            'driver' => 'session',
+            'provider' => 'blogusers',
         ],
         
     ],
@@ -104,6 +104,12 @@ return [
             'provider' => 'users',
             'table' => 'password_reset_tokens',
             'expire' => 60,
+            'throttle' => 60,
+        ],
+        'blogusers' => [
+            'provider' => 'blogusers',
+            'table' => 'bloguser_password_reset_tokens',
+            'expire' => 30, // Example: Reset tokens expire in 30 minutes for blog users
             'throttle' => 60,
         ],
     ],

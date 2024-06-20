@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth; // Import the Auth facade
 
 class AdminMiddleware
 {
@@ -17,10 +18,11 @@ class AdminMiddleware
      */
     public function handle($request, Closure $next)
     {
-        if ($request->user() && $request->user()->isAdmin()) {
+        if (Auth::guard('web')->check() && Auth::guard('web')->user()->is_admin) {
             return $next($request);
         }
 
-        abort(403, 'Unauthorized action.');  //or redirect to a 'not authorized' page
+        abort(403, 'Unauthorized action.'); // Redirect or abort if not admin
     }
+
 }

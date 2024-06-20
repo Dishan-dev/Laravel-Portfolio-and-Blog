@@ -414,19 +414,19 @@
                     <div class="text-center">
                         <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
                         <h4 class="font-weight-light mb-4">"Working with this team has been a pleasure. Their attention to detail and dedication to the project ensured a successful outcome."</h4>
-                        <img class="img-fluid rounded-circle mx-auto mb-3" src="img/testimonial-1.jpg" style="width: 80px; height: 80px;">
+                        <!-- <img class="img-fluid rounded-circle mx-auto mb-3" src="img/testimonial-1.jpg" style="width: 80px; height: 80px;"> -->
                         <h5 class="font-weight-bold m-0">L.Munasinghe</h5>
                     </div>
                     <div class="text-center">
                         <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
                         <h4 class="font-weight-light mb-4">"Their expertise in web development is exceptional. The end product exceeded our expectations and was delivered on time."</h4>
-                        <img class="img-fluid rounded-circle mx-auto mb-3" src="img/testimonial-2.jpg" style="width: 80px; height: 80px;">
+                        <!-- <img class="img-fluid rounded-circle mx-auto mb-3" src="img/testimonial-2.jpg" style="width: 80px; height: 80px;"> -->
                         <h5 class="font-weight-bold m-0">Kasun Jayawardhana</h5>
                     </div>
                     <div class="text-center">
                         <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
                         <h4 class="font-weight-light mb-4">"The team provided excellent support throughout the project. Their innovative solutions helped us improve our online presence significantly."</h4>
-                        <img class="img-fluid rounded-circle mx-auto mb-3" src="img/testimonial-3.jpg" style="width: 80px; height: 80px;">
+                        <!-- <img class="img-fluid rounded-circle mx-auto mb-3" src="img/testimonial-3.jpg" style="width: 80px; height: 80px;"> -->
                         <h5 class="font-weight-bold m-0">R.Fernando</h5>
                     </div>
                 </div>

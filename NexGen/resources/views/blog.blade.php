@@ -12,7 +12,17 @@
     <link rel="stylesheet" href="{{ asset('css/style1.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style2.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dropdown.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/chatbot.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- MailerLite Universal -->
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '995460');
+</script>
+<!-- End MailerLite Universal -->
 </head>
 
 <!-- Google tag (gtag.js) -->
@@ -38,8 +48,8 @@
                             <i class="fa-solid fa-user dropbtn"  onclick="myFunction()"></i>
                             <div id="myDropdown" class="dropdown-content">
                                 <a href="{{ url('blog') }}">Home</a>
-                                <a href="#about">About</a>
-                                <a href="#contact">Contact</a>
+                                <a href="{{ url('about') }}">About</a>
+                                
                                 <a class="logout">
                                     <form method="POST" action="{{ route('blog.logout') }}">
                                     @csrf
@@ -48,6 +58,7 @@
                                 </a>
                             </div>
                         </div>
+                        
                     </div>
                 @else
                     <div class="login">
@@ -117,6 +128,9 @@
         @endforeach
     </div>
 
+    
+
+
     <footer>
         <div class="footer-container">
             <div class="sec aboutus">
@@ -139,6 +153,14 @@
                     <li>
                         <span><i class='bx bx-envelope'></i></span>
                         <p><a href="mailto:dshnz029@gmail.com">dshnz029@gmail.com</a></p>
+                    </li>
+                    <li>
+                        <span><i class='bx bx-world'></i></span>
+                        <p><a href="https://bashitha.studio/">bashitha.studio</a></p>
+                    </li>
+                    <li>
+                        <span><i class='bx bx-lock'></i></span>
+                        <p><a href="{{ url('privacy') }}">Privacy Policy</a></p>
                     </li>
                 </ul>
             </div>

@@ -272,6 +272,10 @@
                         <span><i class='bx bx-envelope'></i></span>
                         <p><a href="mailto:dshnz029@gmail.com">dshnz029@gmail.com</a></p>
                     </li>
+                    <li>
+                        <span><i class='bx bx-lock'></i></span>
+                        <p><a href="{{ url('privacy') }}">Privacy Policy</a></p>
+                    </li>
                 </ul>
             </div>
         </div>
