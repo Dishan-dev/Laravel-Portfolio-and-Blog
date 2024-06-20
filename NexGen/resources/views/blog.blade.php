@@ -79,7 +79,7 @@
                 <img src="{{ asset('uploadimages/' . $blog->image) }}" alt="Slide 1">
                 <div class="caption">
                     <h2>{{ $blog->title }}</h2><hr>
-                    <p>{{ Str::limit($blog->content, 500) }}</p>
+                    <p>{{ Str::limit($blog->content, 300) }}</p>
                     <p>By {{ $blog->author }}</p>
                     <span><a href="{{ route('blog.show', ['id' => $blog->id]) }}">Read more..</a></span>
                 </div>
