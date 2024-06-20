@@ -29,7 +29,7 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 30px;
             z-index: 1;
-            top:-15rem;
+            top:-18rem;
         }
 
         h1 {
