@@ -187,7 +187,7 @@ a.google span{
         justify-content: flex-start;
         padding-top: 50px;
         column-gap: 0;
-        height: 100vh;
+        height: 110vh;
     }
     .container img{
         position: static;
@@ -202,7 +202,6 @@ a.google span{
     }
     .form.signup{
         opacity: 0;
-        pointer-events: none;
         position: absolute;
         top: 20rem;
         left: 1.5rem;
@@ -229,7 +228,6 @@ a.google span{
     }
     .form.signup{
         opacity: 1;
-        pointer-events: none;
         position: absolute;
         top: 19rem;
     }

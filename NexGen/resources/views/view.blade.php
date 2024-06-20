@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexGen - Blog</title>
+    <title>{{ $blog->title }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
+
     <!-- Box-icon -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="{{ asset('css/style1.css') }}">
@@ -41,7 +43,7 @@
         img {
             display: block;
             max-width: 100%;
-            height: 50vh;
+            height: 80vh;
             width: 100%;
             margin-top:4.5rem;
             z-index: -1;

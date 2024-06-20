@@ -47,10 +47,10 @@
 
 .caption span a {
     color: aqua;
+    float: inline-end;
     border: 1px solid aqua;
     padding: 10px 16px;
     border-radius: 20px;
-    float: inline-end;
 }
 
 .caption span a:hover {
@@ -132,7 +132,25 @@
         padding: 8px;
         font-size: 16px;
     }
+    .caption span a {
+        color: aqua;
+        border: 1px solid aqua;
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 20px;
+        float: inline-end;
+        margin-top: 1rem;
+    }
     
+    .caption span a:hover {
+        color: rgb(0, 0, 0);
+        border: 1px solid aqua;
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 20px;
+        background-color: aqua;
+        transition: all ease-in 0.1s;
+    }
 }
 
 @media (max-width: 480px) {
@@ -163,5 +181,24 @@
     .navigation button {
         padding: 6px;
         font-size: 14px;
+    }
+    .caption span a {
+        color: aqua;
+        border: 1px solid aqua;
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 20px;
+        float: inline-end;
+        margin-top: 1rem;
+    }
+    
+    .caption span a:hover {
+        color: rgb(0, 0, 0);
+        border: 1px solid aqua;
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 20px;
+        background-color: aqua;
+        transition: all ease-in 0.1s;
     }
 }

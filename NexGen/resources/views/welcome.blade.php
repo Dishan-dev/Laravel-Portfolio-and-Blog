@@ -4,6 +4,8 @@
 <head>
     <meta charset="utf-8">
     <title>NexGen</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
+
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="Dishan Bashitha" name="keywords">
     <meta content="Personal Portfolio" name="description">

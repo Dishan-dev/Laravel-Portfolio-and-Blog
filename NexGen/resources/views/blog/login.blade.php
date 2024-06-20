@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>NexGen - Login</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('css/blogregister.css') }}">
     <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
 </head>
@@ -46,7 +47,7 @@
                     </div>
                 </form>
                 <div class="form-link">
-                    <span>Don't have an account? <a href="" class="link signup-link">Signup</a></span>
+                    <span>Don't have an account? <a href="{{ url('register') }}" class="link signup-link">Signup</a></span>
                 </div>
             </div>
         </div>
