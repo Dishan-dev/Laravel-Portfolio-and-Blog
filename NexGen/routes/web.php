@@ -18,7 +18,7 @@ use App\Http\Controllers\Auth\LoginController;
 |
 */
 Auth::routes([
-    'register' => true, // Allow registration
+    'register' => false, // Allow registration
     'reset' => true, // Allow password reset
     'verify' => true, // Allow email verification
 ]);
