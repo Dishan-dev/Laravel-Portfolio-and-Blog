@@ -9,7 +9,7 @@ class Mainblog extends Model
 {
     use HasFactory;
 
-    protected $table = 'mainblogs';
+    protected $table = 'mainblogs1';
 
     protected $fillable = [
         'title',
