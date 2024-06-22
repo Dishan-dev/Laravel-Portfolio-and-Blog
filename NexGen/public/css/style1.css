@@ -227,6 +227,7 @@ header.shadow .logo {
     min-width: 50%;
     width: 50%;
     min-height: 500px;
+    margin-top: 2rem;
 }
 
 .btn2{
