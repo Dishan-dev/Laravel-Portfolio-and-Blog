@@ -39,7 +39,7 @@ class MainBlogController extends Controller
             // Create new Mainblog entry in database
             Mainblog::create([
                 'title' => $request->title,
-                'content1' => $request->content,
+                'content1' => $request->content1,
                 'subtitle1' => $request->subtitle1,
                 'content2' => $request->content2,
                 'content3' => $request->content3,
