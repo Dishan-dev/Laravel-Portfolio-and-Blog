@@ -14,7 +14,12 @@ return new class extends Migration
         Schema::create('mainblogs', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->text('content');
+            $table->text('content1');
+            $table->string('subtitle1');
+            $table->text('content2');
+            $table->text('content3');
+            $table->string('subtitle2');
+            $table->text('content4');
             $table->string('author');
             $table->string('image');
             $table->timestamps();
