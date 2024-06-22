@@ -31,7 +31,7 @@
             </div>
             <div class="form-group">
                 <label for="content">Content1</label>
-                <textarea id="content" name="content" class="form-control"></textarea>
+                <textarea id="content" name="content1" class="form-control"></textarea>
             </div>
             <div class="form-group">
                 <label for="content">Subtitle1</label>
@@ -39,11 +39,11 @@
             </div>
             <div class="form-group">
                 <label for="content">Content2</label>
-                <textarea id="content" name="content" class="form-control"></textarea>
+                <textarea id="content" name="content2" class="form-control"></textarea>
             </div>
             <div class="form-group">
                 <label for="content">Content3</label>
-                <textarea id="content" name="content" class="form-control"></textarea>
+                <textarea id="content" name="content3" class="form-control"></textarea>
             </div>
             <div class="form-group">
                 <label for="content">Subtitle2</label>
@@ -51,7 +51,7 @@
             </div>
             <div class="form-group">
                 <label for="content">Content4</label>
-                <textarea id="content" name="content" class="form-control"></textarea>
+                <textarea id="content" name="content4" class="form-control"></textarea>
             </div>
             <div class="form-group">
                 <label for="author">Author</label>

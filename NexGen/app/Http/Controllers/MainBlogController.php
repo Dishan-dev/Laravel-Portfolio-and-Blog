@@ -14,7 +14,7 @@ class MainBlogController extends Controller
         // Validate incoming request data
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
-            'content' => 'required|string',
+            'content1' => 'required|string',
             'subtitle1' => 'required|string',
             'content2' => 'required|string',
             'content3' => 'required|string',
@@ -39,7 +39,7 @@ class MainBlogController extends Controller
             // Create new Mainblog entry in database
             Mainblog::create([
                 'title' => $request->title,
-                'content' => $request->content,
+                'content1' => $request->content,
                 'subtitle1' => $request->subtitle1,
                 'content2' => $request->content2,
                 'content3' => $request->content3,

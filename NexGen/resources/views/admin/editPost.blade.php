@@ -29,8 +29,28 @@
                 <input type="text" id="title" name="title" class="form-control">
             </div>
             <div class="form-group">
-                <label for="content">Content</label>
-                <textarea id="content" name="content" class="form-control"></textarea>
+                <label for="content">Content1</label>
+                <textarea id="content" name="content1" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="content">Subtitle1</label>
+                <input type="text" id="subtitle1" name="subtitle1" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="content">Content2</label>
+                <textarea id="content" name="content2" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="content">Content3</label>
+                <textarea id="content" name="content3" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="content">Subtitle2</label>
+                <input type="text" id="subtitle2" name="subtitle2" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="content">Content4</label>
+                <textarea id="content" name="content4" class="form-control"></textarea>
             </div>
             <div class="form-group">
                 <label for="author">Author</label>

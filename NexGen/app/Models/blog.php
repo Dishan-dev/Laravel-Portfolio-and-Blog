@@ -13,7 +13,7 @@ class blog extends Model
 
     protected $fillable = [
         'title',
-        'content',
+        'content1',
         'subtitle1',
         'content2',
         'content3',
