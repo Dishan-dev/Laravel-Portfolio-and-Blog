@@ -1,155 +1,210 @@
-/* General Styles */
-body {
-    background: linear-gradient(to right, #0f2027, #203a43, #2c5364); /* Dark gradient background */
-    color: #ffffff;
-    font-family: 'Nunito', sans-serif;
+*{
+    box-sizing: border-box;
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-a {
-    color: #007bff;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
     text-decoration: none;
-    transition: color 0.3s;
+    list-style: none;
 }
 
-a:hover {
-    color: #0056b3;
-    text-decoration: underline;
+#app {
+    max-height: 100vh;
 }
 
-
-/* Container and Card Styles */
-.container {
+.container1 {
+    background-color: rgb(0, 0, 0);
     display: flex;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 5rem;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
     align-items: center;
-    width: 100%;
-    padding: 20px;
 }
 
-.card {
-    background-color: #1e1e2d; /* Dark blue background for the card */
-    border-radius: 8px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
-    width: 100%;
-    max-width: 400px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
+.navbar-brand {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
 }
 
-.card:hover {
-    transform: translateY(-10px); /* Slight lift effect */
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+.navbar-nav a {
+    color: #fff;
+    font-weight: 700;
+}
+
+main {
+    width: 70%;
+    margin: 5rem auto;
+    background-color: #2425259a;
+    border-radius: 30px;
+    color: #fff;
+}
+
+.col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 70vh;
+}
+
+.col .image {
+    background-color: rgb(0, 0, 0);
+    border-radius: 30px;
+    width: 550px;
+    padding: 70px 0 0 0;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.container {
+    width: 100%;
+    margin: auto;
 }
 
 .card-header {
-    background: linear-gradient(90deg, #282838, #1e1e2d); /* Gradient header */
-    font-size: 24px;
-    font-weight: bold;
-    text-align: center;
-    color: #ffffff;
-    padding: 20px;
+    margin: 2rem 0 0 3rem;
+    font-size: 26px;
+    font-weight: 800;
+    padding-bottom: 1rem;
+}
+
+.card-cub-header {
+    margin: 2rem 0 0 3rem;
+    opacity: 80%;
 }
 
 .card-body {
-    padding: 30px;
+    margin: 3rem 0 0 3rem;
 }
 
-/* Form Styles */
-.form-group {
-    margin-bottom: 15px;
-}
-
-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 5px;
-}
-
-.form-control {
-    background-color: #1e1e2d; /* Dark blue for input fields */
-    color: #ffffff;
-    border: 1px solid #444;
-    border-radius: 4px;
-    width: 100%;
+input[type=email], [type=password] {
     padding: 10px;
-    transition: background-color 0.3s, border-color 0.3s;
+    border-radius: 15px;
+    margin: 0.8rem 0;
+    border: none;
+    background-color: #bdbdbd;
+    width: 400px;
+    font-weight: 400;
 }
 
-.form-control:focus {
-    background-color: #2e2e3d;
-    border-color: #007bff; /* Blue border on focus */
-    outline: none;
+.col-md-8 {
+    margin: 3rem 0;
 }
 
-.form-check {
-    display: flex;
-    align-items: center;
-}
-
-.form-check-input {
-    background-color: #1e1e2d;
-    border: 1px solid #444;
+.col-md-8 button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background-color: rgb(255, 255, 255);
+    font-weight: 800;
     margin-right: 10px;
-    transition: background-color 0.3s, border-color 0.3s;
-}
-
-.form-check-input:checked {
-    background-color: #007bff;
-    border-color: #007bff;
-}
-
-.form-check-label {
-    color: #ffffff;
-}
-
-/* Button Styles */
-.btn-primary {
-    background-color: #007bff;
-    border-color: #007bff;
-    color: #ffffff;
-    padding: 10px 20px;
-    border-radius: 4px;
+    font-size: 16px;
     cursor: pointer;
-    transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
 }
 
-.btn-primary:hover {
-    background-color: #0056b3;
-    border-color: #0056b3;
-    transform: translateY(-2px); /* Slight lift effect */
+.col-md-8 button:hover {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 25px;
+    background-color: rgb(0, 0, 0);
+    font-weight: 800;
+    margin-right: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #fff;
+    transition: all ease 0.3s;
 }
 
 .btn-link {
-    color: #007bff;
-    transition: color 0.3s;
-}
-
-.btn-link:hover {
-    color: #0056b3;
-    text-decoration: underline;
+    color: #ffffff;
 }
 
 /* Responsive Styles */
-@media (max-width: 576px) {
-    .card {
-        padding: 15px;
-    }
 
-    .card-body {
-        padding: 20px;
+/* Small screens (max-width: 600px) */
+@media (max-width: 650px) {
+    .container1 {
+        flex-direction: row;
+        padding: 1rem 2rem;
+        align-items: center;
     }
+    .navbar-nav {
+        flex-direction: row;
+        gap: 1rem;
 
-    .form-group {
-        margin-bottom: 10px;
     }
+    main {
+        width: 90%;
+        margin: 3rem auto;
+        height: 78vh;
+    }
+    .col {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .col .image {
+        height: 90px;
+    }
+    img{
+        width: 100px;
+        position: absolute;
+        top: 8rem;
+        left: 12.5rem;
+    }
+    input[type=email], [type=password] {
+        width: 90%;
+    }
+    .col-md-8 {
+        margin: 2rem 0;
+    }
+}
 
-    .btn-primary {
+/* Medium screens (max-width: 992px) */
+@media (max-width: 992px) {
+    .container1 {
+        padding: 1rem 3rem;
+    }
+    main {
+        width: 80%;
+    }
+    .col {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .col .image {
         width: 100%;
-        text-align: center;
+        padding: 50px 0;
+    }
+    input[type=email], [type=password] {
+        width: 80%;
+    }
+    .col .image {
+        height: 90px;
+    }
+    img{
+        display: block;
+
+    }
+}
+
+/* Large screens (min-width: 993px) */
+@media (min-width: 993px) {
+    .container1 {
+        padding: 1rem 5rem;
+    }
+    main {
+        width: 70%;
+    }
+    .col {
+        grid-template-columns: 1fr 1fr;
+        height: 70vh;
+    }
+
+    input[type=email], [type=password] {
+        width: 400px;
     }
 }
