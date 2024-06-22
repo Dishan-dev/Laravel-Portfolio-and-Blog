@@ -96,7 +96,7 @@
         <div class="contentBx">
             <h2 class="titleText">{{ $latestBlog->title }}</h2>
             <p class="title-text">
-            {{ substr($latestBlog->content, 0, 400) }}....
+            {{ substr($latestBlog->content1, 0, 400) }}....
             </p>
             <a href="{{ route('mainblog.show') }}" class="btn2">Read more</a>
         </div>
