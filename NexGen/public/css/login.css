@@ -192,19 +192,62 @@ input[type=email], [type=password] {
 }
 
 /* Large screens (min-width: 993px) */
-@media (min-width: 993px) {
-    .container1 {
-        padding: 1rem 5rem;
-    }
-    main {
-        width: 70%;
-    }
-    .col {
-        grid-template-columns: 1fr 1fr;
-        height: 70vh;
-    }
 
-    input[type=email], [type=password] {
-        width: 400px;
-    }
+    @media (max-width: 450px) {
+        .container1 {
+            flex-direction: row;
+            padding: 1rem 1rem;
+            align-items: center;
+        }
+        .navbar-nav {
+            flex-direction: row;
+            gap: 1rem;
+    
+        }
+        main {
+            width: 90%;
+            margin: 3rem auto;
+            height: 78vh;
+            font-size: 14px;
+        }
+        .col {
+            display: block;
+        }
+        .col .image {
+            height: 100px;
+            opacity: 1;
+        }
+        img{
+            display: none;
+        }
+        h2{
+            font-size: 16px;
+        }
+        .card-header{
+            font-size: 18px;
+        }
+        hr{
+            display: none;
+        }
+        input[type=email], [type=password] {
+            width: 90%;
+        }
+        .col-md-8 {
+            margin: 2rem 0;
+        }
+        .card-body {
+            margin: 1rem 0 0 1rem;
+        }
+        .card-header{
+            margin: 1rem;
+        }
+        .card-cub-header{
+            margin: 1rem;
+        }
+        .col {
+            display: grid;
+            grid-template-columns: 1fr;
+            height: 70vh;
+        }
+    
 }
