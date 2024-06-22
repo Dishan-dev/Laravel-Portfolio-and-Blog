@@ -31,6 +31,7 @@ li {
 
 img {
     width: 100%;
+    margin: 6rem 0;
 }
 
 section {
@@ -228,9 +229,7 @@ header.shadow .logo {
     width: 50%;
     min-height: 500px;
 }
-.imgBx img{
-    margin: 6rem 0;
-}
+
 
 .btn2{
     position: relative;
