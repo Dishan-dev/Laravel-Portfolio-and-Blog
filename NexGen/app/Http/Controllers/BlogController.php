@@ -14,6 +14,11 @@ class BlogController extends Controller
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
             'content' => 'required|string',
+            'subtitle1' => 'required|string',
+            'content2' => 'required|string',
+            'content3' => 'required|string',
+            'subtitle2' => 'required|string',
+            'content4' => 'required|string',
             'author' => 'required|string',
             'image' => 'required|image' // Ensure 'image' is validated as an image file
         ]);
@@ -34,6 +39,11 @@ class BlogController extends Controller
             Blog::create([
                 'title' => $request->title,
                 'content' => $request->content,
+                'subtitle1' => $request->subtitle1,
+                'content2' => $request->content2,
+                'content3' => $request->content3,
+                'subtitle2' => $request->subtitle2,
+                'content4' => $request->content4,
                 'author' => $request->author,
                 'image' => $imageName
             ]);

@@ -245,7 +245,12 @@
             <span class="author">By: {{ $latestMainBlog->author }}</span>
             <span class="website">NexGen Blog</span>
         </div>
-        <p>{{ $latestMainBlog->content }}</p>
+            <p>{{ $latestMainBlog->content1 }}</p>
+            <h4>{{ $latestMainBlog->subtitle1 }}</h4>
+            <p>{{ $latestMainBlog->content2 }}</p>
+            <p>{{ $latestMainBlog->content3 }}</p>
+            <h4>{{ $latestMainBlog->subtitle2 }}</h4>
+            <p>{{ $latestMainBlog->content4 }}</p>
         <p class="published-date">Published on: {{ $latestMainBlog->created_at}}</p>
         <a href="{{ route('blog') }}" class="back-link">Back to all blogs</a>
     </div>

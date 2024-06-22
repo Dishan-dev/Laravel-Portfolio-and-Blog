@@ -14,6 +14,11 @@ class blog extends Model
     protected $fillable = [
         'title',
         'content',
+        'subtitle1',
+        'content2',
+        'content3',
+        'subtitle2',
+        'content4',
         'author',
         'image',
     ];
