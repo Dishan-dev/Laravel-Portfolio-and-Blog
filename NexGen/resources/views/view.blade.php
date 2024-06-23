@@ -39,7 +39,10 @@
             font-size: 2.5em;
             margin-bottom: 20px;
         }
-
+        h2{
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
         img {
             display: block;
             max-width: 100%;
@@ -143,6 +146,10 @@
             font-size: 1.4em;
             margin-bottom: 20px;
             }
+            h2{
+            font-size: 1em;
+            margin: 20px 0;
+        }
 
             img {
                 display: block;

@@ -145,6 +145,10 @@
             font-size: 1.4em;
             margin-bottom: 20px;
             }
+            h2{
+            font-size: 1em;
+            margin: 20px 0;
+        }
 
             img {
                 display: block;
