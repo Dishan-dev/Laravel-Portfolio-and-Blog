@@ -39,7 +39,7 @@
             margin-bottom: 20px;
         }
         h2{
-            font-size: 1em;
+            font-size: 1.5em;
             margin: 20px 0;
         }
         img {
