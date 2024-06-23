@@ -75,6 +75,10 @@
                                 <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
                                 Manage Posts
                             </a>
+                            <a class="nav-link" href="{{ url('/admin/blogUsers') }}">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
+                                Blog Users
+                            </a>
                             <div class="sb-sidenav-menu-heading">Portfolio</div>
                             <a class="nav-link" href="{{ url('/admin/createPost') }}">
                                 <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
@@ -146,7 +150,7 @@
                 <footer class="py-4 bg-light mt-auto">
                     <div class="container-fluid px-4">
                         <div class="d-flex align-items-center justify-content-between small">
-                            <div class="text-muted">Copyright &copy; Your Website 2023</div>
+                            <div class="text-muted">Copyright &copy; NexGen 2023</div>
                             <div>
                                 <a href="#">Privacy Policy</a>
                                 &middot;

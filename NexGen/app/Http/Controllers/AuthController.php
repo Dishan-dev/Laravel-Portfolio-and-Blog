@@ -82,4 +82,12 @@ class AuthController extends Controller
         Auth::logout();
         return redirect()->route('blog')->with('status', 'Logout successful!');
     }
+
+    public function show(Request $request)
+    {
+        $users = BlogUser::all();
+        return view('admin.blogUsers',compact('users'));
+    }
+
+    
 }

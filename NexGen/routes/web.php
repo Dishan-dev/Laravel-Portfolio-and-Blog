@@ -55,6 +55,8 @@ Route::middleware(['auth:web', 'admin'])->group(function () {
     Route::post('/{id}/update', [App\Http\Controllers\BlogController::class, 'update'])->name('update');
     Route::get('/{id}/delete', [App\Http\Controllers\BlogController::class, 'delete'])->name('delete');
     Route::get('/admin/managePost',[App\Http\Controllers\BlogController::class,'blog'])->name('admin.managePost');
+    Route::get('/admin/blogUsers',[App\Http\Controllers\AuthController::class,'show'])->name('admin.blogUsers');
+    Route::get('/admin/dashboard', [App\Http\Controllers\DashboardController::class, 'Count'])->name('admin.dashboard');
     Route::post('/admin/mainBlog/create',[App\Http\Controllers\MainBlogController::class,'create'])->name('admin.mainBlog.create');
     Route::get('/{id}/Userview',[App\Http\Controllers\MessageController::class,'view'])->name('Userview');
     Route::get('/{id}/Userdelete',[App\Http\Controllers\MessageController::class,'delete'])->name('Userdelete');

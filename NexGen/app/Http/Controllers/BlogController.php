@@ -61,7 +61,7 @@ class BlogController extends Controller
         return view('admin.managePost', compact('blogs'));
     }
 
-    
+
 
     public function show($id)
     {
