@@ -80,7 +80,12 @@ class BlogController extends Controller
         // Validate incoming request data
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
-            'content' => 'required|string',
+            'content1' => 'required|string',
+            'subtitle1' => 'required|string',
+            'content2' => 'required|string',
+            'content3' => 'required|string',
+            'subtitle2' => 'required|string',
+            'content4' => 'required|string',
             'author' => 'required|string',
             'image' => 'nullable|image' // Allow 'image' to be nullable for updating without changing the image
         ]);
@@ -107,7 +112,12 @@ class BlogController extends Controller
             // Update the blog post with new image name
             $blog->update([
                 'title' => $request->title,
-                'content' => $request->content,
+                'content1' => $request->content1,
+                'subtitle1' => $request->subtitle1,
+                'content2' => $request->content2,
+                'content3' => $request->content3,
+                'subtitle2' => $request->subtitle2,
+                'content4' => $request->content4,
                 'author' => $request->author,
                 'image' => $imageName
             ]);
@@ -115,7 +125,12 @@ class BlogController extends Controller
             // Update the blog post without changing the image
             $blog->update([
                 'title' => $request->title,
-                'content' => $request->content,
+                'content1' => $request->content1,
+                'subtitle1' => $request->subtitle1,
+                'content2' => $request->content2,
+                'content3' => $request->content3,
+                'subtitle2' => $request->subtitle2,
+                'content4' => $request->content4,
                 'author' => $request->author
             ]);
         }
