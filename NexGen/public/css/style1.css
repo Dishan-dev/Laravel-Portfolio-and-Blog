@@ -28,8 +28,10 @@ a {
 li {
     list-style: none;
 }
-
-img {
+img{
+    width: 100%;
+}
+.fitBg {
     width: 100%;
     margin: 6rem 0;
 }
