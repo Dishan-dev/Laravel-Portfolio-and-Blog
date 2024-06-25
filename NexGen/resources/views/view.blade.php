@@ -141,7 +141,7 @@
             font-size: 1em;
             margin-left: 5px;
         }
-        
+
         @media (max-width: 790px){
             h1 {
             color: #333;
@@ -252,6 +252,49 @@
             .back-link:hover {
                 background-color: #555;
             }
+            .like-unlike-buttons {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .like-unlike-buttons button {
+                padding: 8px 16px;
+                margin: 0 10px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 0.6em;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .like-button {
+                background-color: #28a745;
+                color: white;
+            }
+
+            .like-button:hover {
+                background-color: #218838;
+            }
+
+            .unlike-button {
+                background-color: #dc3545;
+                color: white;
+            }
+
+            .unlike-button:hover {
+                background-color: #c82333;
+            }
+
+            .like-unlike-buttons i {
+                margin-right: 5px;
+            }
+
+            .like-count, .unlike-count {
+                font-size: 0.8em;
+                margin-left: 5px;
+            }
+            
         }
     </style>
 </head>
