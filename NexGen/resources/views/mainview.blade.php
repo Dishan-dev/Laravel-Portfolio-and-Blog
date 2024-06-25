@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/style1.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style2.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dropdown.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/comments.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         body {
@@ -42,10 +43,10 @@
             font-size: 1.5em;
             margin: 20px 0;
         }
-        img {
+        .header img {
             display: block;
             max-width: 100%;
-            height: 50vh;
+            height: 80vh;
             width: 100%;
             margin-top:4.5rem;
             z-index: -1;
@@ -96,6 +97,50 @@
         .back-link:hover {
             background-color: #555;
         }
+
+        .like-unlike-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .like-unlike-buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .like-button {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .like-button:hover {
+            background-color: #218838;
+        }
+
+        .unlike-button {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .unlike-button:hover {
+            background-color: #c82333;
+        }
+
+        .like-unlike-buttons i {
+            margin-right: 5px;
+        }
+
+        .like-count, .unlike-count {
+            font-size: 1em;
+            margin-left: 5px;
+        }
+
         @media (max-width: 790px){
             h1 {
             color: #333;
@@ -140,17 +185,17 @@
                 top: -11rem;
             }
             h1 {
-            color: #333;
-            text-align: center;
-            font-size: 1.4em;
-            margin-bottom: 20px;
+                color: #333;
+                text-align: center;
+                font-size: 1.4em;
+                margin-bottom: 20px;
             }
             h2{
-            font-size: 1em;
-            margin: 20px 0;
-        }
+                font-size: 1em;
+                margin: 20px 0;
+            }
 
-            img {
+            .header img {
                 display: block;
                 max-width: 100%;
                 height: 50vh;
@@ -258,9 +303,60 @@
             <p>{{ $latestMainBlog->content3 }}</p>
             <h2>{{ $latestMainBlog->subtitle2 }}</h2>
             <p>{{ $latestMainBlog->content4 }}</p>
+            <div class="like-unlike-buttons">
+            <form action="{{ route('blog.like', $latestMainBlog->id) }}" method="POST" style="display: inline;">
+                @csrf
+                <button type="submit" class="like-button">
+                    <i class="fas fa-thumbs-up"></i> Like 
+                    <span class="like-count">{{ $latestMainBlog->likes }}</span>
+                </button>
+            </form>
+            <form action="{{ route('blog.dislike', $latestMainBlog->id) }}" method="POST" style="display: inline;">
+                @csrf
+                <button type="submit" class="unlike-button">
+                    <i class="fas fa-thumbs-down"></i> Dislike 
+                    <span class="unlike-count">{{ $latestMainBlog->dislikes }}</span>
+                </button>
+            </form>
+        </div>
         <p class="published-date">Published on: {{ $latestMainBlog->created_at}}</p>
         <a href="{{ route('blog') }}" class="back-link">Back to all blogs</a>
     </div>
+
+    <div class="comment-section">
+
+        <h3>Comments</h3>
+
+        @foreach($latestMainBlog->comments as $comment)
+        <div class="comment-section1">
+            <div class="image">
+                <img class="img" src="{{ asset('images/user.png') }}" alt="">
+            </div>
+
+            <div class="comment">
+                <p><strong>{{ $comment->name }}</strong> said:</p>
+                <p>{{ $comment->comment }}</p>
+            </div>
+        </div>
+        <hr>
+        @endforeach
+
+        <h3>Leave a Comment</h3>
+        <form action="{{ route('comments.store') }}" method="POST">
+            @csrf
+            <input type="hidden" name="commentable_id" value="{{ $latestMainBlog->id }}">
+            <input type="hidden" name="commentable_type" value="{{ get_class($latestMainBlog) }}">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="comment">Comment:</label>
+                <textarea name="comment" id="comment" class="form-control" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        </div>
     <footer>
         <div class="footer-container">
             <div class="sec aboutus">
@@ -292,6 +388,21 @@
             </div>
         </div>
     </footer>
+
+        <script>
+        let likeCount = 0;
+        let unlikeCount = 0;
+
+        function handleLike() {
+            likeCount++;
+            document.getElementById('likeCount').innerText = likeCount;
+        }
+
+        function handleUnlike() {
+            unlikeCount++;
+            document.getElementById('unlikeCount').innerText = unlikeCount;
+        }
+    </script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="main.js"></script>

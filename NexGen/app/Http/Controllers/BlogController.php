@@ -144,4 +144,18 @@ class BlogController extends Controller
         return back()->with('status', 'Post deleted!');
 
     }
+
+    public function like($id)
+    {
+        $blog = blog::findOrFail($id);
+        $blog->increment('likes');
+        return redirect()->back();
+    }
+
+    public function dislike($id)
+    {
+        $blog = blog::findOrFail($id);
+        $blog->increment('dislikes');
+        return redirect()->back();
+    }
 }

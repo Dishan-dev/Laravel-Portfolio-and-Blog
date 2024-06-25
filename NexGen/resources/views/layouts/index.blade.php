@@ -79,6 +79,10 @@
                                 <div class="sb-nav-link-icon"><i class="fas fa-user"></i></div>
                                 Blog Users
                             </a>
+                            <a class="nav-link" href="{{ url('/admin/comments') }}">
+                                <div class="sb-nav-link-icon"><i class="fas fa-message"></i></div>
+                                Comments
+                            </a>
                             <div class="sb-sidenav-menu-heading">Portfolio</div>
                             <a class="nav-link" href="{{ url('/admin/createPost') }}">
                                 <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>

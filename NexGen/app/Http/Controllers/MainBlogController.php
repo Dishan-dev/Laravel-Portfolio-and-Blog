@@ -68,4 +68,18 @@ class MainBlogController extends Controller
         $latestMainBlog = Mainblog::latest()->first();
         return view('mainview', compact('latestMainBlog'));
     }
+
+    public function like($id)
+    {
+        $latestMainBlog = Mainblog::findOrFail($id);
+        $latestMainBlog->increment('likes');
+        return redirect()->back();
+    }
+
+    public function dislike($id)
+    {
+        $latestMainBlog = Mainblog::findOrFail($id);
+        $latestMainBlog->increment('dislikes');
+        return redirect()->back();
+    }
 }

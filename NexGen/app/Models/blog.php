@@ -22,4 +22,8 @@ class blog extends Model
         'author',
         'image',
     ];
+
+    public function comments(){
+        return $this->morphMany(Comment::class,'commentable');
+    }
 }
